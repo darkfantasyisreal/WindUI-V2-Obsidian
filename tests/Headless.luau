@@ -642,16 +642,33 @@ if mode == "polish" or mode == "installed" then
 		if mode == "installed" then
 			local installed = "/sdcard/kawaiilua/"
 			local file = fs.readFile(installed .. "scripts/WindUI Usage.luau")
-			env.readfile = function(path)
-				assert(path == "main.lua")
-				local code = fs.readFile(installed .. "workspace/" .. path)
-				assert(code == fs.readFile("dist/main.luau"))
-				return code
+			local code = fs.readFile("dist/main.luau")
+			local private = size[1] == 390 or size[1] == 606
+			local fallback = size[1] == 320
+			local calls = 0
+			env.game.HttpGet = function(_, url)
+				calls += 1
+				assert(url == "https://raw.githubusercontent.com/darkfantasyisreal/WindUI-V2-Obsidian/main/dist/main.luau")
+				return fallback and "404: Not Found" or code
 			end
-			env.loadstring = function(code)
-				return luau.load(code, { environment = env, debugName = "main.lua" })
+			env.syn = {
+				request = function(req)
+					calls += 1
+					assert(req.Method == "GET" and req.Url == "https://api.github.com/repos/darkfantasyisreal/WindUI-V2-Obsidian/contents/dist/main.luau?ref=main")
+					assert(req.Headers.Accept == "application/vnd.github.raw+json")
+					assert(req.Headers.Authorization == (private and "Bearer test-only" or nil))
+					return { StatusCode = 200, Body = code }
+				end,
+			}
+			env.loadstring = function(source)
+				if source ~= code then
+					return nil, "Invalid response"
+				end
+				return luau.load(source, { environment = env, debugName = "main.luau" })
 			end
-			w, home, background, sample, M = luau.load(file, { environment = env, debugName = "Usage" })()
+			local usage = luau.load(file, { environment = env, debugName = "Usage" })
+			w, home, background, sample, M = usage(private and { GitHubToken = "test-only" } or nil)
+			assert(calls == (fallback and 2 or 1), "Unexpected number of HTTP requests")
 			assert(
 				w.Selected.Title == "Workspace" and background and background.Parent == w.Chrome.Material,
 				"Usage must keep the background inside the window"

@@ -18,7 +18,7 @@ In 360 recorded frames of the three sensitivity controls across phone and deskto
 
 ## Installed demo and HD preview
 
-The local harness loads the installed KawaiiLua script, checks the requested filename against workspace/main.lua and runs the bundle using a simulated client. The script starts on Workspace. Tests use 606 × 338, 844 × 390, 390 × 760, 320 × 540 and 1366 × 768. They cover individual corner masks, touch focus, fixed topbar switching, selection of each material, lens resolution, settings bounds and cleanup. The generated zoom film uses whole frames from this run. It is an offline layout preview. In-game fonts, device scaling, frame times and platform blur still require a Roblox client.
+The harness tests the installed KawaiiLua script with simulated HttpGet and authenticated syn.request responses containing the built bundle. It verifies the remote URLs and headers. The script starts on Workspace. Tests use 606 × 338, 844 × 390, 390 × 760, 320 × 540 and 1366 × 768. They cover individual corner masks, touch focus, fixed topbar switching, selection of each material, lens resolution, settings bounds and cleanup. The generated zoom film uses whole frames from this run. It is an offline layout preview. In-game fonts, device scaling, frame times and platform blur still require a Roblox client.
 
 Rebuild the material sheets and offline HTML using Node 26, the existing Desktop.png and the development dependencies. The canvas test exercises the embedded code with simulated DOM events. It compares each embedded PNG with its file and checks 24 distinct outputs across two sizes and four materials.
 

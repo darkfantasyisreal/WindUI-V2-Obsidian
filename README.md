@@ -6,7 +6,7 @@ Obsidian is the default appearance. One curved glass surface spans the sidebar, 
 
 ## KawaiiLua demo
 
-Use [WindUI Usage.luau](dist/WindUI%20Usage.luau) in scripts, [main.luau](dist/main.luau) as workspace/main.lua and the 14 current [local images](dist/WindUI) under workspace/WindUI. The script loads the local library with `loadstring(readfile("main.lua"))()`. Run `npm run bundle` to rebuild the library and the usage script together.
+Run [WindUI Usage.luau](dist/WindUI%20Usage.luau) to fetch `dist/main.luau` from the main branch of `darkfantasyisreal/WindUI-V2-Obsidian`. It uses `game:HttpGet` for public access and `syn.request` for the GitHub Contents API. For a private repo, pass `{ GitHubToken = readOnlyToken }` to the usage chunk at runtime. Supply a read-only credential scoped to this repository outside the script. Keep the [local images](dist/WindUI) in `workspace/WindUI` for the sprite effects. Run `npm run bundle` to regenerate the library and usage script.
 
 Open **Workspace** to try the lens. Change **Appearance → Glass material** for Normal, Reflection, Oil or Morph. The compact caption for Reflection is Mirror. **Elements** has three fixed tabs above independently scrolling controls. The Studio demo and the local script share the same example modules.
 
