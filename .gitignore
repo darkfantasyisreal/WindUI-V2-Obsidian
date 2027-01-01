@@ -1,0 +1,20 @@
+# Project place file
+/windui-v2.rbxlx
+
+# Roblox Studio lock files
+/*.rbxlx.lock
+/*.rbxl.lock
+
+sourcemap.json
+aftman.toml
+darklua.config.json
+
+TODO.md
+Introducing.md
+tree.json
+
+.DS_Store
+**/.DS_Store
+/tests/out/
+
+/node_modules/

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WindUI · Glass</title>
+<style>
+:root{color-scheme:dark;font:15px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;background:#070709;color:#f6f6f8}
+body{margin:0;display:grid;min-height:100svh;place-items:center;background:radial-gradient(ellipse at 25% 0%,#212126,transparent 70%)}
+main{width:min(92vw,850px);padding:22px 0}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{margin-bottom:26px}
+h1{letter-spacing:-.04em;font-size:24px;font-weight:600;margin:0}
+span,footer{color:#b6b6be;font-size:13px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#101012;padding:4px;border-radius:11px;margin:20px 0}
+button{appearance:none;border:0;border-radius:7px;background:transparent;color:#c7c7cf;font:inherit;cursor:pointer;min-height:41px;padding:0 2px}
+button[aria-pressed=true]{color:white;background:linear-gradient(#38383d,#2b2b30)}
+button:hover{color:white}
+#stage{position:relative;touch-action:none;overflow:hidden;border-radius:16px;cursor:grab;aspect-ratio:576/116}
+canvas{width:100%;height:100%;display:block}
+#stage:active{cursor:grabbing}
+svg{position:absolute;height:33%;top:50%;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 2px #0008)}
+footer button{color:#eee;padding:0 10px}
+@media(max-width:550px){nav{font-size:13px}header{margin-bottom:18px}#stage{border-radius:10px}}
+</style>
+<main>
+<header><h1>WindUI</h1><span>Obsidian &nbsp; / &nbsp; Glass</span></header>
+<div id="stage" role="slider" tabindex="0" aria-label="Vị trí kính" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+<canvas></canvas>
+<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-2.8-4M2 12h17a3 3 0 1 0-2.7-4M5 16h9a3 3 0 1 1-2.8 4"/></svg>
+</div>
+<nav aria-label="Vật liệu"><button>Normal</button><button>Reflection</button><button>Oil</button><button>Morph</button></nav>
+<footer><span>Kéo kính hoặc dùng phím ← →</span><button id="size">Dạng ngang</button></footer>
+</main>
+<script>
+const assets=/*GLASS_ASSETS*/{};
+const stage=document.querySelector('#stage'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const buttons=[...document.querySelectorAll('nav button')],images={};
+let mode="Reflection",wide=false,t=.5;
+function image(key){
+  if(!images[key]){
+    const el=new Image(); images[key]=el;
+    el.onload=draw;el.src=assets[key];
+  }
+  return images[key];
+}
+function draw(){
+  const silk=image("Satin"),sheet=image("Glass"+mode+(wide?"Wide":""));
+  if(!sheet.naturalWidth||!silk.naturalWidth)return;
+  const w=wide?350:576,h=wide?50:116,s=wide?44:78;
+  const x=8+t*(w-s-16),y=(h-s)/2;
+  stage.style.aspectRatio=w+"/"+h;
+  canvas.width=w*3;canvas.height=h*3;
+  ctx.scale(3,3);ctx.drawImage(silk,0,0,w,h);
+  const f=t*34,idx=Math.floor(f);
+  function tile(i){ctx.drawImage(sheet,i%6*168+2,Math.floor(i/6)*168+2,164,164,x,y,s,s)}
+  tile(idx);
+  if(idx<34){ctx.globalAlpha=f-idx;tile(idx+1);ctx.globalAlpha=1}
+  document.querySelector('svg').style.left=(x+s/2)*100/w+'%';
+  stage.setAttribute("aria-valuenow",Math.round(t*100));
+}
+function choose(b){
+  mode=b.textContent;
+  buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  draw();
+}
+buttons.forEach(b=>b.onclick=()=>choose(b));
+document.querySelector('#size').onclick=function(){wide=!wide;this.textContent=wide?'Dạng chuẩn':'Dạng ngang';draw()};
+function move(e){
+  const r=stage.getBoundingClientRect(),pad=(8+(wide?22:39))/(wide?350:576);
+  t=Math.min(1,Math.max(0,((e.clientX-r.left)/r.width-pad)/(1-2*pad)));draw();
+}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);move(e)};
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))move(e)};
+stage.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+  e.preventDefault();t=e.key==='Home'?0:e.key==='End'?1:Math.min(1,Math.max(0,t+(e.key==='ArrowLeft'?-1:1)/34));draw();
+};
+choose(buttons[1]);
+</script>
+</html>

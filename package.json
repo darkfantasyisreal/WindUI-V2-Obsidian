@@ -1,0 +1,35 @@
+{
+    "name": "windui-v2",
+    "version": "2.1.0-obsidian.3",
+    "description": "WindUI V2 Obsidian · Roblox UI library",
+    "homepage": "https://github.com/Footagesus/windui-v2#readme",
+    "bugs": {
+        "url": "https://github.com/Footagesus/windui-v2/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Footagesus/windui-v2.git"
+    },
+    "license": "MIT",
+    "author": "Footagesus",
+    "type": "commonjs",
+    "main": "index.js",
+    "scripts": {
+        "glass": "node tools/glass/render.mts && node tools/glass/lights.mts",
+        "bundle": "lune run wax bundle input=wax.project.json output=dist/main.luau env-name='windui_runtime' minify=true && node tools/usage.cjs",
+        "sourcemap-watch": "rojo sourcemap default.project.json -o sourcemap.json --watch",
+        "serve": "rojo serve default.project.json",
+        "showcase": "rojo serve matrix.project.json",
+        "build:showcase": "rojo build matrix.project.json -o dist/MatrixShowcase.rbxl",
+        "build:model": "rojo build model.project.json -o dist/WindUI.rbxm",
+        "test": "npm run build:model && lune run tests/Headless",
+        "showcase:film": "npm run build:model && lune run tests/Headless full editable blur && lune run tests/Headless showcase editable blur && lune run tests/Headless v2 editable blur motion && node tools/showcase.cjs && node tools/showcase.cjs --phone",
+        "preview": "npm run build:model && lune run tests/Headless full editable && node tools/preview.cjs"
+    },
+    "devDependencies": {
+        "@napi-rs/canvas": "0.1.80",
+        "@resvg/resvg-js": "2.6.2",
+        "@expo-google-fonts/inter": "0.4.2",
+        "lucide-static": "1.97.0"
+    }
+}

@@ -1,0 +1,27 @@
+{
+    "name": "Matrix Showcase",
+    "tree": {
+        "$className": "DataModel",
+        "ReplicatedStorage": {
+            "WindUI": {
+                "$path": "src"
+            },
+            "Showcase": {
+                "$path": "examples/Showcase.luau"
+            },
+            "V2Sliders": {
+                "$path": "examples/V2Sliders.luau"
+            },
+            "MatrixChecks": {
+                "$path": "tests/Studio.luau"
+            }
+        },
+        "StarterPlayer": {
+            "StarterPlayerScripts": {
+                "Matrix": {
+                    "$path": "examples/Boot.client.luau"
+                }
+            }
+        }
+    }
+}
